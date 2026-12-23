@@ -14,6 +14,12 @@ sources:
   - https://kiro.dev/changelog/cli/3-2-1/
   - https://kiro.dev/changelog/cli/3-3/
   - https://kiro.dev/docs/compaction/
+  - https://kiro.dev/changelog/cli/3-6/
+  - https://kiro.dev/changelog/cli/3-8-1/
+  - https://kiro.dev/changelog/cli/3-9/
+  - https://kiro.dev/changelog/cli/3-10-1/
+  - https://kiro.dev/changelog/cli/3-12/
+  - https://kiro.dev/changelog/cli/3-13/
 ---
 
 # 대화형 TUI와 기본 명령
@@ -45,8 +51,8 @@ V3 대화형 세션은 처음 여는 폴더를 **신뢰할지** 묻습니다. �
 | `/help` | | Help Agent로 전환해 Kiro CLI 사용법을 질문. `/help --legacy`는 기존 도움말 표시 |
 | `/quit` | `/exit`, `/q` | 종료 |
 | `/clear` | `/c` | 현재 세션의 대화 기록을 지우고 컨텍스트를 초기화 (같은 세션 유지) |
-| `/compact` | | 대화를 요약해 컨텍스트 공간 확보. 자동 압축 시작 시점은 `/settings` → Compaction에서 설정 (3.3.0+) → [세션 관리](./sessions.md#compaction) |
-| `/settings` | | CLI 설정 화면. 압축(Compaction), 도구 호출 출력 상세도(3.2.1+), 상태 표시줄 항목(`/settings display`) 등 |
+| `/compact` | | 대화를 요약해 컨텍스트 공간 확보. 자동 압축 시작 시점은 `/settings` → Compaction에서 설정 (3.3.0+) → [세션 관리](./sessions.md#compaction). 3.6.0부터 `/compact 마이그레이션 결정은 남겨 줘`처럼 **요약 지시**를 붙일 수 있고, 그 한 번에만 적용 |
+| `/settings` | | CLI 설정 화면. 압축(Compaction), 도구 호출 출력 상세도(3.2.1+), 상태 표시줄 항목(`/settings display`), 테마(`appearance`), 실험·프리뷰 기능(`features`) 등 |
 | `/context` | `/ctx` | 컨텍스트 파일 관리와 컨텍스트 창 사용량 확인. `show`, `add`, `remove`, `clear` |
 | `/model` | | 모델 변경 또는 기본 모델 설정 (기본값 Auto) |
 | `/agent` | | 에이전트 관리. `list`, `swap`, `set-default`, `create` 등 → [Custom agents](/features/custom-agents) |
@@ -56,6 +62,10 @@ V3 대화형 세션은 처음 여는 폴더를 **신뢰할지** 묻습니다. �
 | `/permissions` | | 권한 규칙과 정책 확인·변경 (Approve for me 포함) → [Permissions](/features/permissions) |
 | `/workflow` | | Workflow 실행·목록·기록 → [Workflows](/features/workflows) |
 | `/chat` | | 세션 저장·불러오기 → [세션 관리](./sessions.md) |
+| `/memories` | | 저장된 메모리 확인, 동기화, 내보내기 → [Memory](/features/memory) |
+| `/review` | | PR을 열기 전에 브랜치 변경 리뷰 (3.8.1+, Preview, 유료 플랜) → [Kiro reviewer](/features/reviewer) |
+| `/kmux`, `/fullscreen`, `/theme` | | 여러 세션 나란히 보기(3.12.0+), 전체 화면 전환, 테마(3.12.0+) → [여러 세션과 화면 설정](./kmux.md) |
+| `/recap` | | 지금까지의 대화를 짧게 요약해 보여 줌 (3.6.0+, 모델 호출 1회만큼 크레딧 사용) |
 | `/copy` | | 응답을 클립보드로 복사. `/copy 2`는 마지막 직전 응답, `/copy last 3`은 최근 3개 메시지를 오래된 순으로 (3.3.0+) |
 | `/transcript` | | 대화 전체 기록 |
 | `/diagram` | | 가장 최근의 넓은 Mermaid 다이어그램을 전체 화면으로 보기 (3.2.0+, 단축키 `Ctrl+]`) |
@@ -86,11 +96,17 @@ V3에서 `/tools` 명령과 `--trust-*` 플래그는 **세션 범위의 덮어�
 
 ### Approve for me
 
-V3 대화형 세션에서는 **Approve for me** 정책을 켜면 일상적인 동작은 Kiro가 대신 승인합니다. `/permissions` → **Policies**에서 설정하며 워크스페이스별로 저장됩니다. 이미 있는 deny·ask·allow 규칙이 먼저 적용됩니다.
+V3 대화형 세션에서는 **Approve for me** 정책을 켜면 일상적인 동작은 Kiro가 대신 승인합니다. `/permissions` → **Policies**에서 설정하며 워크스페이스별로 저장됩니다. 이미 있는 deny·ask·allow 규칙이 먼저 적용됩니다. CLI 3.13.0부터는 동작이 **한 번 막히면 바로** 사용자에게 묻습니다. → [Permissions](/features/permissions#approve-for-me)
 
 ## 넓은 Mermaid 다이어그램 보기
 
 CLI 3.2.0부터 터미널 폭보다 넓은 Mermaid 다이어그램은 원본 코드와 안내가 표시되고, `Ctrl+]` 또는 `/diagram`으로 전체 화면 뷰어를 엽니다. 방향키나 마우스 휠로 이동하고, `Tab`으로 이전 다이어그램, `Esc`로 작성 중이던 입력을 그대로 둔 채 채팅으로 돌아갑니다. 단축키는 `chat.keybindings.viewDiagram`으로 바꿀 수 있습니다.
+
+## 오래 걸리는 명령은 백그라운드로
+
+CLI 3.9.0부터 긴 셸 명령과 대부분의 서브에이전트가 백그라운드에서 실행됩니다. `Ctrl+B`로 직접 옮기고 `Ctrl+G`로 지켜봅니다. → [백그라운드 작업](./kmux.md#background-jobs)
+
+3.10.1부터 한 턴의 도구 실행 과정은 답변 위 한 줄로 접힙니다. `Ctrl+O`로 가장 최근 턴의 과정을 펼칩니다.
 
 ## Plan 모드
 

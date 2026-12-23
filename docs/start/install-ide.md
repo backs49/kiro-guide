@@ -4,6 +4,7 @@ sources:
   - https://kiro.dev/docs/ide/setup/
   - https://kiro.dev/downloads/
   - https://kiro.dev/changelog/ide/
+  - https://kiro.dev/changelog/ide/1-7-25/
 ---
 
 # Kiro IDE 설치
@@ -73,9 +74,11 @@ Kiro는 확장을 **Open VSX 레지스트리**에서 받습니다. VS Code Marke
 
 - 왼쪽 액티비티 바에 **Kiro 패널 아이콘**이 보이면 정상입니다. 이 패널에서 Specs, Agent Hooks, Steering, MCP 서버 등을 관리합니다.
 - 채팅 패널을 열어 "안녕"이라고 입력해 응답이 오는지 확인합니다.
-- 메뉴의 About 화면에서 버전을 확인할 수 있습니다. 이 가이드는 IDE **1.5.11**(2026-11-20) 기준입니다.
+- 메뉴의 About 화면에서 버전을 확인할 수 있습니다. 이 가이드는 IDE **1.7.76**(2026-12-22) 기준입니다.
 
 ## 업데이트
+
+의견이나 버그는 **Help → Give Feedback**에서 보냅니다(1.7.25+). 버그 신고는 OS와 Kiro 버전이 미리 채워진 GitHub 이슈 양식으로 연결됩니다.
 
 Kiro IDE는 자동 업데이트를 지원합니다. 업데이트 내역은 [IDE 변경 로그](https://kiro.dev/changelog/ide/)에서 확인합니다.
 

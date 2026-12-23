@@ -25,7 +25,7 @@ features:
     details: 채팅과 컨텍스트 참조, 모델 선택, 권한 모드(Supervised·Accept file changes·Approve for me), CLI 대화형 TUI와 Headless 모드(CI 연동)를 다룹니다.
     link: /ide/chat
   - title: 3. 핵심 기능 심화
-    details: Specs, Steering, Hooks, MCP, Permissions, Custom agents, Skills, Powers를 설정 파일 경로와 함께 정리했습니다.
+    details: Specs, Steering, Memory, Hooks, MCP, Permissions, Custom agents, Skills, Powers, Kiro reviewer를 설정 파일 경로와 함께 정리했습니다.
     link: /features/specs
   - title: 4. 실무 레시피
     details: Spring Boot 프로젝트 기준으로 기능 추가 스펙, 버그 수정 스펙, 리뷰 Hook, 팀 컨벤션 Steering을 만들어 봅니다.
@@ -40,7 +40,7 @@ features:
 |------|---------|------|
 | <span class="level">L0</span> 입문 | [소개](/intro/what-is-kiro) → [설치](/start/install-ide) → [첫 프로젝트](/start/first-project) | Kiro를 설치하고 첫 대화를 해 본다 |
 | <span class="level">L1</span> 기본 | [IDE 사용법](/ide/chat), [CLI 사용법](/cli/interactive), [요금](/pricing/) | 매일 쓰는 조작과 비용 구조를 익힌다 |
-| <span class="level">L2</span> 실무 | [Specs](/features/specs), [Steering](/features/steering), [레시피](/recipes/feature-spec) | 팀 프로젝트에 스펙과 규칙을 적용한다 |
+| <span class="level">L2</span> 실무 | [Specs](/features/specs), [Steering](/features/steering), [Memory](/features/memory), [Kiro reviewer](/features/reviewer), [레시피](/recipes/feature-spec) | 팀 프로젝트에 스펙과 규칙을 적용한다 |
 | <span class="level">L3</span> 확장 | [Hooks](/features/hooks), [MCP](/features/mcp), [Custom agents](/features/custom-agents), [Headless](/cli/headless) | 자동화와 외부 도구 연동을 구성한다 |
 
 ::: tip 표기 규칙

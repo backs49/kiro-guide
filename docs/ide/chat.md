@@ -6,6 +6,8 @@ sources:
   - https://kiro.dev/changelog/ide/
   - https://kiro.dev/changelog/ide/1-4-215/
   - https://kiro.dev/changelog/ide/1-4-236/
+  - https://kiro.dev/changelog/ide/1-7-2/
+  - https://kiro.dev/changelog/ide/1-7-76/
 ---
 
 # 채팅 인터페이스
@@ -44,6 +46,10 @@ sources:
 - IDE 1.4.215부터 채팅의 **어느 턴에서든 대화를 분기(fork)** 해, 원래 대화를 남겨 둔 채 같은 지점에서 다른 요청을 시도할 수 있습니다.
 - Custom agent나 Plan을 쓰는 채팅도 다른 채팅과 동시에 실행됩니다(1.4.215+).
 - IDE 1.4.236부터 채팅을 Side Bar와 Editor Area 사이로 옮길 수 있습니다.
+- IDE 1.7.2부터 채팅 세션 탭을 끌어서 순서를 바꾸고, Sessions 화면에서 오른쪽 클릭 → **Rename Session**으로 이름을 바꿀 수 있습니다. 클라우드 세션의 이름은 해당 탭에서 바꿉니다.
+- 대화가 길어지면 자동으로 압축됩니다. IDE 1.7.76부터 시작 기준을 정할 수 있습니다. → [자동 압축 설정](/cli/sessions#compaction)
+
+변경을 PR로 올리기 전에 검토받으려면 [Kiro reviewer](/features/reviewer)를 쓰세요.
 
 ## 변경 검토와 되돌리기 (Checkpoints)
 

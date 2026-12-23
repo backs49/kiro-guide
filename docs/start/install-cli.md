@@ -7,6 +7,7 @@ sources:
   - https://kiro.dev/docs/cli/v3/
   - https://kiro.dev/docs/cli/agent-harness/
   - https://kiro.dev/changelog/cli/3-0/
+  - https://kiro.dev/changelog/cli/3-6/
 ---
 
 # Kiro CLI 설치
@@ -51,7 +52,7 @@ macOS Homebrew 설치 경로(포뮬러/캐스크 이름)는 공식 설치 문서
 kiro-cli --version
 ```
 
-이 가이드는 CLI **3.5.0**(2026-11-17) 기준입니다.
+이 가이드는 CLI **3.13.0**(2026-12-18) 기준입니다.
 
 ## 첫 실행
 
@@ -64,6 +65,7 @@ kiro-cli
 ## 업데이트와 제거
 
 - CLI는 백그라운드 자동 업데이트를 지원합니다.
+- CLI 3.6.0부터 Windows에 **모든 사용자용 설치 프로그램**이 있습니다. 여러 사람이 쓰는 PC라면 [설치 문서](https://kiro.dev/docs/cli/installation/)를 확인하세요.
 - 제거:
 
 ```bash
@@ -82,7 +84,7 @@ kiro-cli settings chat.agentEngine v2  # 기본값을 V2로 (전역 설정)
 ```
 
 ::: warning 2.x에서 업데이트한 경우
-- **CLI 데스크톱 앱과 인라인 셸 자동완성은 은퇴**했습니다. `autocomplete`, `inline`, `translate`, `theme`, `dashboard` 명령도 없어졌습니다.
+- **CLI 데스크톱 앱과 인라인 셸 자동완성은 은퇴**했습니다. `autocomplete`, `inline`, `translate`, `theme`, `dashboard` 명령도 없어졌습니다. (3.12.0에 추가된 대화형 [`/theme`](/cli/kmux)은 다른 기능입니다.)
 - **Classic(V1) 인터페이스는 실행되지 않습니다.** 별칭이나 바로가기에 `--classic`이 있다면 지우세요.
 - V3에서 만든 세션은 V2에서 열 수 없습니다. V2로 돌아갈 가능성이 있다면 `~/.kiro/sessions/`를 백업해 두세요.
 - glibc가 V3 요구 버전보다 낮은 Linux에서는 자동으로 V2로 열립니다.

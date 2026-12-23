@@ -7,6 +7,7 @@ sources:
   - https://kiro.dev/docs/cli/agent-harness/
   - https://kiro.dev/changelog/cli/3-0/
   - https://kiro.dev/docs/permissions/
+  - https://kiro.dev/changelog/cli/3-11/
 ---
 
 # Headless 모드 (스크립트·CI 연동)
@@ -28,7 +29,7 @@ printf '%s\n' "src/main/java 의 TODO 주석을 파일별로 정리해 줘" | ki
 ::: warning 어떤 하네스로 실행되나 (CLI 3.0.0+)
 대화형은 V3가 기본이지만, Headless는 다릅니다.
 
-- `--trust-all-tools`를 쓰는 스크립트 → **V3**
+- `--trust-all-tools`, `--cloud`, `--repo`를 쓰는 스크립트 → **V3**
 - 그 밖의 스크립트 → **V2**
 - Classic을 지정한 Headless 실행은 Headless 기본값으로 옮겨지고 알림이 출력됩니다.
 
@@ -44,7 +45,21 @@ kiro-cli chat --no-interactive --trust-tools=read,grep "..."
 kiro-cli chat --no-interactive --trust-all-tools "..."
 ```
 
+`--trust-tools`는 V3에서 도구 ID(`read_file`, `grep_search` 등)를 받고, CLI 3.3.0부터는 `read`, `write`, `grep` 같은 V2 이름과 `@서버/도구`, `@builtin`, 와일드카드도 받습니다.
+
 반복해서 쓰는 정책이라면 플래그 대신 범위를 좁힌 `permissions.yaml` allow 규칙을 쓰는 방법을 공식 문서가 권장합니다. → [Permissions](/features/permissions)
+
+### 신뢰하지 않는 저장소에서 실행하기 {#untrusted}
+
+CLI 3.11.0부터 `--workspace-trust=untrusted`를 붙이면 그 폴더의 MCP 서버, 에이전트, Hook, Steering, Skill 같은 **워크스페이스 설정을 읽지 않습니다.** 외부 기여자의 PR이나 아직 검토하지 않은 저장소를 CI에서 다룰 때 씁니다.
+
+```bash
+kiro-cli chat --no-interactive --v3 --workspace-trust=untrusted --trust-tools=read,grep "..."
+```
+
+- 사용자 수준 설정과 권한 규칙은 그대로 적용됩니다. 단, Hook은 내 것도 포함해 **하나도 실행되지 않습니다.**
+- **샌드박스가 아닙니다.** 셸 명령까지 제한하려면 로컬 샌드박스를 필수로 요구하는 `--sandbox`를 함께 검토하세요.
+- V3 전용이며, 그 폴더의 에이전트를 `--agent`로 지정하면 종료 코드 `4`로 끝납니다. 클라우드 세션에서는 쓸 수 없습니다.
 
 ## 인증: API 키
 
@@ -95,9 +110,18 @@ jobs:
 
 ::: warning TODO(확인 필요)
 - 설치 스크립트가 `kiro-cli`를 설치하는 경로와, CI 러너에서 `PATH`에 추가가 필요한지 여부.
-- `--trust-tools`에 쓰는 도구 이름 목록(`read`, `grep` 외)과 V3 하네스에서의 동작 차이.
-- Headless 예시에 등장하는 `--sandbox`, `--cloud` 플래그의 정확한 의미.
 :::
+
+## 그 밖의 플래그
+
+| 플래그 | 의미 |
+|--------|------|
+| `--sandbox` | 로컬 명령 샌드박스를 필수로 요구. 켤 수 없으면 작업을 시작하지 않고 종료 |
+| `--cloud` | 관리형 클라우드 샌드박스에서 실행 (V3) |
+| `--repo <owner/repo>` | 클라우드 작업에 저장소 추가. 쉼표로 여러 개 지정 |
+| `--require-mcp-startup` | MCP 서버가 시작되지 않으면 종료 코드 `3`으로 실패 (V3) |
+
+PR 리뷰가 목적이라면 공식 GitHub Action이 있는 [Kiro reviewer](/features/reviewer#github-actions)도 살펴보세요.
 
 ## 활용 아이디어
 
