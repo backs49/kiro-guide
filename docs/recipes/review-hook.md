@@ -110,6 +110,6 @@ fi
 3. Windows 팀원이 있다면 PowerShell 버전 스크립트를 따로 두거나 Git Bash 사용을 안내합니다.
 4. Hook 파일도 PR 리뷰 대상에 포함합니다. Hook은 **팀원 PC에서 셸 명령을 실행**하기 때문입니다.
 
-::: warning TODO(확인 필요)
-`timeout`을 Hook 항목 안에 두는지, `action` 안에 두는지 위치를 공식 예시와 대조하지 못했습니다. 동작하지 않으면 [Hooks 문서](https://kiro.dev/docs/hooks/)의 예시를 확인하세요.
+::: tip 제한 시간
+컴파일처럼 60초를 넘길 수 있는 명령은 Hook 항목에 `timeout`(초)을 지정하세요. `action` 안이 아니라 `name`, `trigger`와 **같은 단계**에 둡니다. → [Hooks](/features/hooks)
 :::

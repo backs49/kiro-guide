@@ -29,7 +29,7 @@ sources:
 
 2026-11-22 갱신은 kiro.dev 변경 로그와 일부 문서 페이지(Hook types, Permissions, Remote SSH, Dev Containers, Compaction)를 **직접 가져와** 확인했습니다. 다만 변경 로그 각 릴리스의 Improvements·Fixes 항목 목록은 내용 없이 제목만 가져와져, 릴리스 요약문에 나온 변경만 반영했습니다.
 
-2026-12-23 갱신도 kiro.dev 변경 로그와 관련 문서 페이지를 가져와 확인했습니다. Improvements·Fixes 목록과 패치(1.5.37~1.5.49, 3.6.1, 3.6.2, 3.7.1, 3.8.2, 3.12.1)의 세부 내용은 이번에도 가져오지 못해 반영하지 않았습니다. 명령과 설정은 문서로만 확인했고 **실제 Kiro에서 실행해 보지는 않았습니다.**
+2026-12-23 갱신도 kiro.dev 변경 로그와 관련 문서 페이지를 가져와 확인했습니다. 이번에는 릴리스별 Improvements·Fixes 목록까지 읽고 가이드에 영향이 있는 항목을 골라 반영했습니다. CLI 3.6.1 패치의 내용은 확인하지 못했습니다. 명령과 설정은 문서로만 확인했고 **실제 Kiro에서 실행해 보지는 않았습니다.**
 :::
 
 | 제품 | 버전 | 릴리스 날짜 | 비고 |
@@ -42,7 +42,7 @@ sources:
 | 날짜 | 제품 | 버전 | 내용 |
 |------|------|------|------|
 | 2026-12-22 | IDE | 1.7.76 | Approve for me 확인 요청 감소, 자동 압축 기준 설정, 신뢰하지 않은 워크스페이스에서 MCP 서버 시작 안 함 |
-| 2026-12-18 | CLI | 3.13.0 | Approve for me가 묻는 기준 설정, SSH·tmux 전체 화면 개선, MCP Entra ID 로그인 설정(`oauth.resource`) |
+| 2026-12-18 | CLI | 3.13.0 | Approve for me가 묻는 기준 설정(`approveForMe.*`), SSH·tmux 전체 화면 개선, MCP Entra ID 로그인 설정(`oauth.resource`) |
 | 2026-12-18 | General | — | 한 기기에서 여러 프로필을 쓸 때의 로컬 메모리 공유 안내 → [Memory](/features/memory) |
 | 2026-12-17 | IDE | 1.7.54 | **Tab Autocomplete 은퇴**, RHEL 8·Debian 10 Remote SSH 수정 |
 | 2026-12-17 | CLI | 3.12.0 | **kmux**, `/theme` → [여러 세션과 화면 설정](/cli/kmux) |
