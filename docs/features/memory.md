@@ -41,7 +41,7 @@ sources:
 - IDE의 **Memories** 화면에서 검색·정렬·필터링하고, 항목을 오른쪽 클릭해 지웁니다. 각 메모리를 Kiro가 몇 번 썼는지도 표시됩니다.
 - IDE 1.7.43부터 **현재 창에 열려 있지 않은 저장소의 메모리까지** 모두 표시됩니다. 현재 창의 것만 보려면 **Applies to** 필터를 **This workspace**로 바꿉니다.
 - 내용을 고치려면 채팅에서 Kiro에게 요청합니다.
-- CLI에서는 로컬 V3 세션에서 `/memories`를 씁니다.
+- CLI에서는 로컬 V3 세션에서 `/memories`를 씁니다. `config`에서 사용 단계를 고르고(꺼짐은 **Off**로 표시), `list`에서 메모리별 동기화 상태를 봅니다.
 - Kiro Web에서는 **Agent Config → Memory**에서 계정에 저장된 메모리를 보고 지울 수 있습니다.
 
 ## 기기 간 동기화
@@ -61,8 +61,8 @@ sources:
 
 IDE 1.6.2+ / CLI 3.8.0+에서 Memory를 꺼 둔 상태에서도 쓸 수 있습니다.
 
-- **가져오기(IDE)**: 톱니바퀴 → **Import memories…**. 안내되는 프롬프트를 Claude Code나 Codex 같은 다른 도구에 붙여 넣어 `.jsonl` 파일을 만들고 올립니다. IDE 1.7.25부터 **Next: review**에서 추가할 항목을 먼저 확인하며, **Save import**를 누르기 전에는 저장되지 않습니다.
-- **내보내기**: IDE는 톱니바퀴 → **Export memories…**, CLI는 `/memories`의 export. CLI는 `kiro-memories.jsonl`로 저장합니다.
+- **가져오기**: CLI는 `/memories`의 import, IDE는 톱니바퀴 → **Import memories…**. 안내되는 프롬프트를 Claude Code나 Codex 같은 다른 도구에 붙여 넣어 `.jsonl` 파일을 만들고 올립니다. IDE 1.7.25부터 **Next: review**에서 추가할 항목을 먼저 확인하며, **Save import**를 누르기 전에는 저장되지 않습니다.
+- **내보내기**: IDE는 톱니바퀴 → **Export memories…**, CLI는 `/memories`의 export. CLI는 클립보드로 복사하거나 `kiro-memories.jsonl`로 저장합니다.
 - 가져오기는 메모리 1,000개에서 멈춥니다.
 
 ::: danger 가져올 파일은 직접 읽어 보세요

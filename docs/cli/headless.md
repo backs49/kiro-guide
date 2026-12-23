@@ -45,7 +45,7 @@ kiro-cli chat --no-interactive --trust-tools=read,grep "..."
 kiro-cli chat --no-interactive --trust-all-tools "..."
 ```
 
-`--trust-tools`는 V3에서 도구 ID(`read_file`, `grep_search` 등)를 받고, CLI 3.3.0부터는 `read`, `write`, `grep` 같은 V2 이름과 `@서버/도구`, `@builtin`, 와일드카드도 받습니다.
+`--trust-tools`는 V3에서 도구 ID(`read_file`, `grep_search` 등)를 받고, CLI 3.3.0부터는 `read`, `write`, `grep` 같은 V2 이름과 `@서버/도구`, `@builtin`, 와일드카드도 받습니다. V3에서 웹 검색을 허용하려면 `--trust-tools=web_search`를 씁니다(3.6.2+). MCP 서버는 첫 턴 전에 `mcp.noInteractiveTimeout`까지 연결을 기다립니다(3.8.1+).
 
 반복해서 쓰는 정책이라면 플래그 대신 범위를 좁힌 `permissions.yaml` allow 규칙을 쓰는 방법을 공식 문서가 권장합니다. → [Permissions](/features/permissions)
 

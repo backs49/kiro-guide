@@ -44,7 +44,7 @@ Classic(V1) 인터페이스는 3.0.0부터 실행되지 않습니다. 별칭에�
 CLI 3.0.0부터 Headless는 `--trust-all-tools`를 쓰면 V3, 아니면 V2로 실행됩니다. 대화형(V3 기본)과 하네스가 다를 수 있습니다. → [Headless 모드](/cli/headless)
 
 ### tmux 안에서 텍스트 선택이나 복사가 안 돼요
-Kiro가 마우스를 쓰고 있기 때문일 수 있습니다. `kiro-cli settings chat.mouseCapture off`로 터미널에 돌려주거나(3.10.0+), `~/.tmux.conf`에 `set -g set-clipboard on`을 추가하세요. → [화면 설정](/cli/kmux)
+Kiro가 마우스를 쓰고 있기 때문일 수 있습니다. `kiro-cli settings chat.mouseCapture off`로 터미널에 돌려주거나(3.10.0+), CLI를 3.8.1 이상으로 올리세요. tmux가 3.2보다 낮으면 `~/.tmux.conf`에 `set -g set-clipboard on`을 추가하세요. → [화면 설정](/cli/kmux)
 
 ## IDE
 
@@ -72,6 +72,9 @@ Kiro는 **Open VSX** 레지스트리를 씁니다. VS Code Marketplace 전용 �
 
 ### Custom agent에서 Skill이 안 불러와져요
 Custom agent는 기본으로 Skill을 불러오지 않습니다. 에이전트의 `resources`에 `skill://` URI를 추가하세요. → [Skills](/features/skills)
+
+### 세션 시작 Hook이 서브에이전트에서 안 돌아요
+IDE 1.7.76부터 `matcher`가 없는 `SessionStart` Hook은 **메인 세션에서만** 실행됩니다. 이전처럼 쓰려면 `matcher`에 `subagent` 또는 `workflow_step`을 지정하세요. → [Hooks](/features/hooks)
 
 ### 인터넷에서 찾은 Hook 예제가 동작하지 않아요
 `when`/`then`, `fileEdited` 같은 표기는 **이전 형식**입니다. 현재 형식은 `.kiro/hooks/*.json`, `v1` 스키마, `PostFileSave` 같은 PascalCase 트리거입니다. → [Hooks](/features/hooks)
