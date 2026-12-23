@@ -9,6 +9,8 @@ sources:
   - https://kiro.dev/changelog/cli/3-3/
   - https://kiro.dev/changelog/cli/3-5/
   - https://kiro.dev/docs/compaction/
+  - https://kiro.dev/changelog/cli/3-6/
+  - https://kiro.dev/changelog/ide/1-7-76/
 ---
 
 # 세션 관리
@@ -18,7 +20,8 @@ sources:
 ## 핵심 개념
 
 - 세션은 **디렉터리 단위**로 저장됩니다. 다른 폴더에서 `--resume`하면 이전 세션이 보이지 않습니다.
-- 로컬 세션은 **머신 간에 동기화되지 않습니다.**
+- 로컬 세션은 **머신 간에 동기화되지 않습니다.** 선호나 사실만 다른 기기에서도 쓰고 싶다면 [Memory 동기화](/features/memory)를 켜세요.
+- 세션을 여러 개 동시에 띄우려면 [kmux](./kmux.md#kmux)를 씁니다(3.12.0+).
 
 ## 세션 이어 하기
 
@@ -99,7 +102,8 @@ kiro-cli settings compaction.autoCompactionThreshold 70
 - 대화형 세션에서는 `/settings` → **Compaction**에서 기준값과 자동 압축 켜기·끄기를 바꿉니다.
 - 변경은 **다음에 시작하거나 불러오는 세션**부터 적용됩니다.
 - 워크스페이스의 `.kiro/settings/cli.json`에 같은 키를 두면 그 워크스페이스에서는 전역 값을 덮어씁니다.
-- IDE는 압축이 자동으로만 일어나며, `/compact`는 CLI 전용입니다.
+- `/compact` 뒤에 지시를 적으면 그 요약에만 반영됩니다(V3, 3.6.0+). 예: `/compact 마이그레이션 결정과 남은 검증 단계는 유지해 줘`
+- IDE는 압축이 자동으로만 일어나며, `/compact`는 CLI 전용입니다. IDE 1.7.76부터 설정 `kiroAgent.compaction.autoCompactionThreshold`로 자동 압축 기준(%)을 정할 수 있습니다. 비워 두면 모델별 기본값을 쓰고, 새로 시작하거나 다시 연 채팅부터 적용됩니다.
 
 ## 클라우드 세션
 

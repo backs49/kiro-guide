@@ -9,6 +9,9 @@ sources:
   - https://kiro.dev/docs/cli/v3/
   - https://kiro.dev/docs/cli/agent-harness/
   - https://kiro.dev/changelog/cli/3-0/
+  - https://kiro.dev/changelog/ide/1-7-54/
+  - https://kiro.dev/docs/cli/fullscreen/
+  - https://kiro.dev/docs/skills/
 ---
 
 # 트러블슈팅 / FAQ
@@ -23,7 +26,7 @@ sources:
 - 회사 PC라면 실행 정책·프록시 때문에 막혔을 수 있습니다. 사내 IT 담당 부서와 상의하세요.
 
 ### 원격 서버(SSH)에서 GitHub/Google 로그인이 안 돼요
-소셜 로그인은 로컬 콜백 포트가 필요한 PKCE 방식입니다. SSH 포트 포워딩을 설정하거나, 디바이스 코드 방식인 **Builder ID** 또는 **IAM Identity Center**로 로그인하세요. → [로그인](/start/auth)
+소셜 로그인은 로컬 콜백 포트가 필요한 PKCE 방식입니다. SSH 포트 포워딩을 설정하거나, `kiro-cli login --use-device-flow`로 로그인하세요. CLI 3.11.0부터 회사의 Okta·Entra ID 계정도 이 방식을 쓸 수 있습니다. → [로그인](/start/auth)
 
 ### CI에서 API 키가 아닌 다른 계정으로 인증돼요
 브라우저 로그인 세션이 `KIRO_API_KEY`보다 우선합니다. 러너에 남은 로그인 세션이 없는지 `kiro-cli whoami`로 확인하세요.
@@ -40,7 +43,13 @@ Classic(V1) 인터페이스는 3.0.0부터 실행되지 않습니다. 별칭에�
 ### CI에서만 Kiro 동작이 달라요
 CLI 3.0.0부터 Headless는 `--trust-all-tools`를 쓰면 V3, 아니면 V2로 실행됩니다. 대화형(V3 기본)과 하네스가 다를 수 있습니다. → [Headless 모드](/cli/headless)
 
+### tmux 안에서 텍스트 선택이나 복사가 안 돼요
+Kiro가 마우스를 쓰고 있기 때문일 수 있습니다. `kiro-cli settings chat.mouseCapture off`로 터미널에 돌려주거나(3.10.0+), `~/.tmux.conf`에 `set -g set-clipboard on`을 추가하세요. → [화면 설정](/cli/kmux)
+
 ## IDE
+
+### 입력 중에 나오던 코드 자동완성이 사라졌어요
+IDE 1.7.54(2026-12-17)에서 **Tab Autocomplete가 은퇴**했습니다. 오류가 아니며 다시 켤 수 없습니다. 코드 작성은 채팅으로 요청하세요.
 
 ### VS Code에서 쓰던 확장이 검색되지 않아요
 Kiro는 **Open VSX** 레지스트리를 씁니다. VS Code Marketplace 전용 확장은 없을 수 있습니다. 확장 제공처에서 VSIX 배포 여부를 확인하세요.
@@ -57,6 +66,12 @@ Kiro는 **Open VSX** 레지스트리를 씁니다. VS Code Marketplace 전용 �
 4. CLI V3에서는 **워크스페이스를 신뢰했는지** 확인하세요. 신뢰 전에는 Steering을 로드하지 않습니다.
 5. IDE 1.4.86 이상은 제대로 쓰지 못한 Steering 파일에 경고를 표시합니다.
 6. 전역(`~/.kiro/steering/`) `fileMatch` 파일이 동작하지 않는다는 사용자 보고가 있습니다. 워크스페이스로 옮겨 확인해 보세요.
+
+### Steering 파일이 너무 크다는 경고가 나와요
+항상 포함되는 파일 하나가 40,000자, 또는 합계가 100,000자를 넘었다는 뜻입니다. `fileMatch`나 `manual`로 나누세요. → [Steering](/features/steering)
+
+### Custom agent에서 Skill이 안 불러와져요
+Custom agent는 기본으로 Skill을 불러오지 않습니다. 에이전트의 `resources`에 `skill://` URI를 추가하세요. → [Skills](/features/skills)
 
 ### 인터넷에서 찾은 Hook 예제가 동작하지 않아요
 `when`/`then`, `fileEdited` 같은 표기는 **이전 형식**입니다. 현재 형식은 `.kiro/hooks/*.json`, `v1` 스키마, `PostFileSave` 같은 PascalCase 트리거입니다. → [Hooks](/features/hooks)

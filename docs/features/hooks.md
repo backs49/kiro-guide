@@ -13,6 +13,9 @@ sources:
   - https://kiro.dev/docs/hooks/types/
   - https://kiro.dev/changelog/cli/3-4/
   - https://kiro.dev/changelog/ide/1-4-236/
+  - https://kiro.dev/changelog/cli/3-6/
+  - https://kiro.dev/changelog/cli/3-7/
+  - https://kiro.dev/changelog/cli/3-10-3/
 ---
 
 # Hooks
@@ -98,7 +101,10 @@ sources:
 | `PostCompact` | 대화를 압축한 뒤 | 압축 요약을 전달받음. CLI V3 3.1.0+ |
 | `PreToolUse` | 도구를 실행하기 전 | 종료 코드 `2`로 차단. 3.4.0+에서는 입력 교체(`updatedInput`)와 허용·확인·거부 결정 가능 → [아래](#tool-hooks) |
 | `PermissionRequest` | 도구 호출이 승인을 요청하기 직전 | `allow`/`deny`로 답함. CLI V3 3.4.0+ / IDE 1.4.236+ |
-| `SessionStart` / `SessionEnd` | 세션 시작·종료 | CLI V3 (`SessionStart`는 `agentSpawn`도 별칭으로 인식) |
+| `PostToolUse` | 도구가 성공적으로 실행된 뒤 | 발견한 내용을 모델에 전달 가능. CLI V3 3.10.3+ / IDE 1.7.25+ → [아래](#feedback-hooks) |
+| `UserPromptSubmit` | 프롬프트를 모델에 보내기 전 | **프롬프트를 막을 수 있음**. CLI V3 3.7.0+ → [아래](#feedback-hooks) |
+| `SubagentStop` | 서브에이전트가 끝났을 때 | 지시를 한 번 더 내릴 수 있음. CLI V3 전용, 3.6.0+ → [아래](#feedback-hooks) |
+| `SessionStart` / `SessionEnd` | 세션 시작·종료 | `SessionStart`는 `agentSpawn`도 별칭으로 인식. 3.12.0+에서는 `matcher`로 `main`·`subagent`·`workflow_step`을 고르며, 없으면 메인 세션에서만 실행. `SessionEnd`는 CLI V3 전용 |
 
 IDE UI에는 이 밖에 Prompt Submit, Agent Stop, Post Tool Use, File Create / File Save / File Delete, Pre / Post Task Execution, Manual 트리거가 있습니다. 파일 트리거는 **에이전트가 바꾼 파일에만** 동작하고 사람이 직접 수정한 경우에는 동작하지 않습니다.
 
@@ -115,6 +121,8 @@ IDE UI에는 이 밖에 Prompt Submit, Agent Stop, Post Tool Use, File Create / 
 - 오래된 CLI는 모르는 트리거의 Hook을 **조용히 건너뜁니다.** 팀원 모두 3.1.0 이상인지 확인하세요.
 - IDE에서 이 트리거를 JSON 파일에 쓸 때의 이름은 공식 문서에서 확인하지 못했습니다. IDE에서는 Agent Hooks 화면에서 만드세요.
 
+- CLI 3.9.0부터 `PreCompact`의 `matcher`로 압축 원인(`manual`, `auto`, `overflow`, `model_handoff`)을 고를 수 있습니다.
+
 ### 도구 호출 Hook과 승인 Hook {#tool-hooks}
 
 `PreToolUse`와 `PermissionRequest`는 도구 호출을 대상으로 합니다. `matcher`에는 도구 ID(예: `read_file`, `execute_bash`), 카테고리(`read`, `write`, `shell`, `web`, `spec`), 출처 선택자(`@mcp`, `@builtin`, `@<서버>`, `@<서버>/<도구>`) 또는 정규식을 씁니다. Hook은 STDIN으로 `hook_event_name`, `cwd`, `session_id`, `tool_name`, `tool_input` 등을 담은 JSON을 받습니다.
@@ -123,7 +131,7 @@ IDE UI에는 이 밖에 Prompt Submit, Agent Stop, Post Tool Use, File Create / 
 |---|---|---|
 | 실행 시점 | 모든 도구 호출 전 | 정책이 이미 허용·거부하지 않아 **승인 창이 뜨기 직전**에만 |
 | 결정 방법 | 종료 코드 `0` + STDOUT JSON의 `permissionDecision`(`allow`·`ask`·`deny`), `permissionDecisionReason` | 종료 코드 `0` + STDOUT JSON의 `hookSpecificOutput.decision.behavior`(`allow`·`deny`), 거부 시 `message` |
-| 입력 바꾸기 | `updatedInput`으로 `tool_input` **전체를 교체** (병합 아님) | 불가 |
+| 입력 바꾸기 | `hookSpecificOutput.updatedInput`으로 `tool_input` **전체를 교체** (병합 아님) | 불가 |
 | 종료 코드 `2` | 차단, STDERR를 에이전트에 전달 | 거부 |
 | 지원 | 결정·입력 교체는 CLI 3.4.0+ / IDE 1.4.236+ | CLI V3 3.4.0+ / IDE 1.4.236+ (Agent Hooks 화면의 Tool Hooks → Permission Request) |
 
@@ -137,8 +145,41 @@ IDE UI에는 이 밖에 Prompt Submit, Agent Stop, Post Tool Use, File Create / 
 - Hook의 `allow`로 정책의 `deny`, 보호 경로, 조직 정책 확인을 넘을 수는 없습니다. → [Permissions](./permissions.md)
 - 승인 창에는 Hook이 바꾼 **최종 인자**가 표시됩니다.
 
+### 결과를 돌려주는 Hook (프롬프트·도구 결과·서브에이전트) {#feedback-hooks}
+
+CLI 3.6~3.10에서 Hook이 에이전트의 다음 행동에 관여하는 방법이 늘었습니다.
+
+| 하려는 일 | 방법 |
+|-----------|------|
+| `UserPromptSubmit`: 프롬프트가 모델로 가기 전에 막기 | 종료 코드 `0` + STDOUT `{"decision":"block"}`, 또는 종료 코드 `2`. 다른 종료 코드는 그대로 전송 |
+| `PostToolUse`: 도구 결과에 대한 지적을 모델에 전달 | 종료 코드 `0` + STDOUT `{"decision":"block","reason":"..."}`. 이미 실행된 도구 호출을 **되돌리지는 않음** |
+| `SubagentStop`: 서브에이전트에 지시를 한 번 더 내리기 | 종료 코드 `0` + STDOUT `{"decision":"block","reason":"..."}`, 또는 종료 코드 `1` + STDERR에 지시문. 종료 코드 `2`는 **막지 않음** |
+
+예: 프롬프트에 AWS 액세스 키로 보이는 문자열이 있으면 보내지 않기
+
+```json
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "block-aws-key-in-prompt",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "command",
+        "command": "if printf '%s' \"$USER_PROMPT\" | grep -Eq 'AKIA[0-9A-Z]{16}'; then echo 'AWS 액세스 키로 보이는 값이 있습니다.' >&2; exit 2; fi"
+      }
+    }
+  ]
+}
+```
+
+- 프롬프트 내용은 환경 변수 `USER_PROMPT`로 읽습니다. 위 예시는 공식 예제가 아니라 이 가이드에서 만든 것입니다(macOS·Linux 셸 기준). 팀에 배포하기 전에 가짜 키로 실제로 막히는지 시험하세요.
+- `SubagentStop`의 `matcher`는 에이전트 이름과 비교하는 정규식입니다. 시간 초과·실패·취소된 서브에이전트에서는 실행되지 않습니다.
+- CLI 3.6.0부터 Hook 출력이 3,000자를 넘으면 전체를 파일로 저장하고, 에이전트에는 앞부분과 파일 경로를 전달합니다.
+- CLI V3 3.9.0부터 [Power](./powers.md)에도 Hook을 넣을 수 있습니다.
+
 ::: warning TODO(확인 필요)
-`PreToolUse` 결정 JSON에서 `permissionDecision`·`updatedInput`이 최상위인지 `hookSpecificOutput` 아래인지 공식 문서 예시가 렌더링되지 않아 확인하지 못했습니다(IDE 설명은 `hookSpecificOutput.updatedInput`). Prompt Submit, Agent Stop, Post Tool Use, 파일·작업 트리거의 JSON 식별자도 [Hook types 문서](https://kiro.dev/docs/hooks/types/)에서 확인하세요.
+`PreToolUse`의 `permissionDecision`이 최상위인지 `hookSpecificOutput` 아래인지, 그리고 Agent Stop, 파일 생성·삭제, 작업 완료 트리거의 JSON 식별자는 [Hook types 문서](https://kiro.dev/docs/hooks/types/)에서 확인하지 못했습니다.
 :::
 
 ## 0.x(이전 형식)에서 이름 바꾸기

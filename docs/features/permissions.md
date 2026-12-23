@@ -11,6 +11,12 @@ sources:
   - https://kiro.dev/changelog/cli/2-36/
   - https://kiro.dev/changelog/ide/1-4-154/
   - https://kiro.dev/changelog/cli/3-4/
+  - https://kiro.dev/changelog/ide/1-7-25/
+  - https://kiro.dev/changelog/ide/1-7-76/
+  - https://kiro.dev/changelog/cli/3-10-3/
+  - https://kiro.dev/changelog/cli/3-13/
+  - https://kiro.dev/changelog/general/enterprise-management-generally-available/
+  - https://kiro.dev/changelog/general/enterprise-management-local-sandbox/
 ---
 
 # Permissions
@@ -66,13 +72,20 @@ rules:
     effect: deny
 ```
 
+- `match`에 맞더라도 제외할 패턴은 `exclude`에 적습니다. 예: `match: ["npm *"]`, `exclude: ["npm publish*"]`
+- 셸 패턴에서는 `*`만 쓸 수 있습니다(`**`, `?`, 문자 클래스는 미지원). `;`, `&&`, `||`, `|`로 이은 명령은 **나눠서 하나씩** 검사합니다.
 - 패턴은 **정규식이 아니라 glob**입니다. V2 규칙에서 옮길 때는 `^`, `$`를 지우고 `.*`를 `*`로 바꾸며, 복잡한 정규식은 여러 규칙으로 나눕니다.
 - V3에서 서브에이전트의 도구 호출은 **부모 세션 정책도 허용할 때만** 승인 없이 실행됩니다.
 
-::: warning TODO(확인 필요)
-- 위 예시는 문서에 나온 형태(키 이름 `rules`, `capability`, `match`, `effect`)를 따랐지만, `match`가 셸 명령 전체 문자열과 어떻게 대조되는지, 그 밖의 선택 키가 있는지는 [Permissions 문서](https://kiro.dev/docs/permissions/)의 전체 스키마와 대조하지 못했습니다.
-- capability별 **기본 동작(허용/확인/거부)** 표.
-:::
+### 규칙이 없을 때의 기본 동작
+
+| 동작 | 기본값 |
+|------|--------|
+| 워크스페이스 안(`./**`) 파일 읽기 | 허용 |
+| 자주 쓰는 읽기 전용 Git 명령, `pwd`·`whoami`·`uname` | 허용 |
+| `.git/**`, `.vscode/**`, `*.code-workspace`, `agents`·`hooks`·`workflows`·`powers` 폴더에 쓰기 | **항상 확인** |
+| Kiro의 일부 설정·상태 경로에 쓰기 | **항상 거부** |
+| 그 밖의 동작 | 확인 |
 
 ## Approve for me {#approve-for-me}
 
@@ -85,6 +98,26 @@ rules:
 
 - 내부적으로는 `evaluate` 효과로 동작하므로, 이미 있는 `deny`·`ask`·`allow` 규칙이 먼저 적용됩니다. 위험한 명령은 `deny` 규칙으로 막아 두세요.
 - `permissions.yaml`에서는 `policies:` 아래의 `approve-for-me` 프리셋으로 나타납니다.
+
+### 막힌 동작을 언제 물어보나
+
+- **IDE 1.7.76+**: 일상적인 동작을 되묻는 일이 줄었습니다. 어떤 동작을 막은 뒤 에이전트의 다음 시도도 막아야 하면 이유와 함께 사용자에게 묻습니다. 막은 횟수가 20번이 되어도 묻습니다. IDE에는 이 기준을 바꾸는 설정이 없습니다.
+- **CLI 3.13.0+**: 한 번 막히면 바로 묻습니다(이전에는 세 번). 몇 번까지 막은 뒤 물을지 바꿀 수 있고, 바꾼 값은 CLI를 다시 시작하면 적용됩니다. 방법은 [Permissions 문서](https://kiro.dev/docs/permissions/#choose-when-approve-for-me-asks-you/cli)를 확인하세요.
+
+## 재귀 삭제 보호
+
+IDE 1.7.25 / CLI V3 3.10.3부터 `rm -rf` 같은 재귀 삭제를 실행 전에 검사합니다.
+
+| 대상 | 동작 |
+|------|------|
+| 드라이브·파일 시스템 루트, 홈 폴더 | **거부**. `allow` 규칙이 있어도 실행되지 않음 |
+| 워크스페이스나 홈 폴더를 포함하는 상위 폴더 | 매번 확인. 규칙으로 저장할 수 없음 |
+
+명령 글자만 보고 판단하므로 변수, 명령 치환, `cd` 뒤의 상대 경로처럼 실행할 때 정해지는 대상은 놓칠 수 있습니다. 위험한 삭제는 계속 `deny` 규칙으로 막아 두세요.
+
+## 신뢰하지 않는 폴더에서 Headless 실행
+
+CLI 3.11.0부터 `--workspace-trust=untrusted`를 붙이면 그 폴더의 MCP 서버·에이전트·Hook·Steering·Skill을 건너뜁니다. **샌드박스는 아닙니다.** → [Headless 모드](/cli/headless#untrusted)
 
 ## Hook으로 승인 요청에 답하기
 
@@ -116,6 +149,14 @@ CLI 3.4.0 / IDE 1.4.236부터 `PreToolUse` Hook이 도구 입력을 바꾸거나
 | 설정 위치 | 에이전트 설정의 `toolsSettings`, `allowedTools` | `permissions.yaml`(사용자·워크스페이스) + 에이전트 설정의 `permissions` |
 | 호환 | — | **`toolsSettings`를 읽지 않음** → 옮겨 써야 함 |
 | 세션 중 조정 | `/tools trust-all`, `/tools reset` | `/tools`·플래그는 세션 범위 덮어쓰기, `/permissions`로 정책 관리 |
+
+## 조직 정책 (Enterprise Management) {#enterprise}
+
+2026-11-30에 **Enterprise Management**가 정식 출시(GA)되었습니다. 관리자가 AWS 콘솔의 **Controls** 페이지에서 권한 규칙, 설정, 배포 파일을 정책 하나로 관리합니다.
+
+- `us-east-1`과 `eu-central-1`에서 IAM Identity Center, Okta, Entra ID 프로필에 제공됩니다. 기존 프로필을 옮기면 **되돌릴 수 없습니다.**
+- 정책이 겹치면 `deny`가 이깁니다.
+- 관리자는 명령과 로컬 MCP 서버의 **로컬 샌드박스**를 필수로 지정할 수 있고, 개발자는 끌 수 없습니다. CLI 3.7.0+ 또는 IDE 1.6.2+가 필요합니다. 이 항목은 2026-11-17에 `us-east-1` Preview로 발표되었습니다.
 
 ## 실무 권장 설정
 

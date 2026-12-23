@@ -11,6 +11,9 @@ sources:
   - https://kiro.dev/changelog/cli/2-33/
   - https://kiro.dev/changelog/cli/2-36/
   - https://kiro.dev/changelog/cli/3-1/
+  - https://kiro.dev/changelog/cli/3-6/
+  - https://kiro.dev/changelog/cli/3-9/
+  - https://kiro.dev/changelog/cli/3-12/
 ---
 
 # CLI V3와 V2 하네스
@@ -28,6 +31,10 @@ sources:
 - **CLI 데스크톱 앱과 인라인 셸 자동완성은 은퇴**했습니다. `kiro-cli`는 단일 독립 실행 파일이 됩니다. `autocomplete`, `inline`, `translate`, `theme`, `dashboard` 명령도 쓸 수 없으므로 이 명령을 부르던 스크립트는 고쳐야 합니다.
 - 공식 블로그는 대부분의 사용자에게 **설정 변경이 필요 없다**고 설명합니다.
 
+::: info V2는 유지되지만 새 기능은 없습니다
+공식 문서는 V2가 계속 실행되지만 **새 기능은 추가되지 않는다**고 설명합니다. 종료 날짜는 나와 있지 않습니다. 조직 관리자는 `managed-settings.json`의 `"cli_v2.enabled": false`로 V2 사용을 막을 수 있습니다(3.6.0+). 이 경우 `kiro-cli --v2`는 안내를 출력하고 종료합니다.
+:::
+
 ## 하네스 고르기
 
 ```bash
@@ -44,7 +51,7 @@ kiro-cli settings chat.agentEngine v2  # 기본값을 V2로 바꾸기 (v3 / v2 /
 | 실행 방식 | 기본 하네스 |
 |-----------|-------------|
 | 대화형 (`kiro-cli`) | V3 (실행 가능한 머신에서) |
-| Headless + `--trust-all-tools` | V3 |
+| Headless + `--trust-all-tools`, `--cloud`, `--repo` | V3 |
 | 그 밖의 Headless 스크립트 | V2 |
 | ACP (`kiro-cli acp`) | V3. 단, V2 전용 플래그가 있거나 V2가 필요한 클라이언트로 인식되면 V2 |
 
@@ -56,7 +63,9 @@ kiro-cli settings chat.agentEngine v2  # 기본값을 V2로 바꾸기 (v3 / v2 /
 | 권한 모델 | 에이전트 설정의 `toolsSettings`, `allowedTools` | capability 기반 규칙 (`permissions.yaml`, 에이전트 `permissions`) → [Permissions](/features/permissions) |
 | Approve for me | — | 일상적인 동작을 대신 승인 (`/permissions` → Policies, 워크스페이스별 저장) |
 | 워크스페이스 신뢰 | — | 폴더를 신뢰하기 전에는 그 폴더의 Hook·에이전트·MCP·Steering·Workflow를 로드하지 않음 |
-| Hooks | 에이전트 설정에 포함 | **독립 파일** `.kiro/hooks/*.json` (v1 스키마), 전역 `~/.kiro/hooks/`, 압축 Hook(`PreCompact`/`PostCompact`), 도구 입력 교체(`updatedInput`)·`PermissionRequest` Hook(3.4.0+) |
+| Hooks | 에이전트 설정에 포함 | **독립 파일** `.kiro/hooks/*.json` (v1 스키마), 전역 `~/.kiro/hooks/`, 압축 Hook(`PreCompact`/`PostCompact`), 도구 입력 교체(`updatedInput`)·`PermissionRequest` Hook(3.4.0+), `SubagentStop`(3.6.0+), 프롬프트 차단(3.7.0+) |
+| 백그라운드 작업, kmux | — | 지원 (3.9.0+, 3.12.0+) → [여러 세션과 화면 설정](./kmux.md) |
+| Memory 동기화, Kiro reviewer | — | 지원 (3.8.0+, 3.8.1+) |
 | Steering 포함 모드 | `always`만 자동 로딩 | always, fileMatch, manual, auto 모두 지원 |
 | Skills | TODO(확인 필요) | `.kiro/skills/<이름>/SKILL.md` |
 | Plan 모드 | TODO(확인 필요) | `Shift+Tab` |
@@ -90,8 +99,8 @@ CLI 3.3.0부터 V2 에이전트를 V3로 업그레이드해도 **allow 규칙이
 6. **스크립트 점검**: `--classic`, `autocomplete`, `inline`, `translate`, `theme`, `dashboard`를 부르는 별칭·스크립트를 고칩니다.
 7. **팀 공유**: 변환된 `.kiro/` 파일을 PR로 올려 팀원이 검토하게 합니다.
 
-## 무엇을 써야 하나 (2026-11 기준 권장)
+## 무엇을 써야 하나 (2026-12 기준 권장)
 
 - **새로 시작하는 사용자**: 기본값인 V3를 그대로 씁니다. 이 가이드도 V3 기준으로 설명합니다.
 - **V2 전용 에이전트·Hook이 많은 팀**: `kiro-cli --v2`로 당분간 유지하면서 위 순서대로 옮깁니다.
-- **CI(Headless)**: `--trust-all-tools`를 쓰면 V3, 그렇지 않으면 V2로 실행된다는 점을 확인하고, 필요하면 하네스를 명시적으로 고정합니다. → [Headless 모드](./headless.md)
+- **CI(Headless)**: `--trust-all-tools`나 클라우드 플래그를 쓰면 V3, 그렇지 않으면 V2로 실행된다는 점을 확인하고, 필요하면 하네스를 명시적으로 고정합니다. → [Headless 모드](./headless.md)

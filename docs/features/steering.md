@@ -6,6 +6,9 @@ sources:
   - https://kiro.dev/docs/ide/chat/slash-commands/
   - https://kiro.dev/changelog/ide/1-4-86/
   - https://kiro.dev/changelog/ide/1-4-178/
+  - https://kiro.dev/changelog/ide/1-7-25/
+  - https://kiro.dev/changelog/ide/1-7-43/
+  - https://kiro.dev/changelog/cli/3-10-2/
 ---
 
 # Steering
@@ -79,11 +82,17 @@ inclusion: manual
 
 이 파일이 `.kiro/steering/security-review.md`라면 채팅에서 `#security-review`로 참조하거나 `/` 메뉴에서 골라 실행합니다.
 
-### `auto` 모드 주의
+### 예: `auto` (설명과 맞을 때 자동 포함)
 
-::: warning TODO(확인 필요)
-`auto` 모드를 front matter에 어떻게 쓰는지(필드 이름, `description` 위치)는 문서 간 설명이 엇갈립니다. Steering 문서는 "skills처럼 description으로 판단"한다고 설명하지만, CLI V3 문서는 "auto는 하네스가 컨텍스트로 판단하며 front matter로 직접 설정하지 않는다"고 적고 있습니다. 사용 전에 최신 [Steering 문서](https://kiro.dev/docs/steering/)를 확인하세요.
-:::
+`auto` 모드에는 `name`과 `description`이 **둘 다 필수**입니다. Kiro는 `description`을 보고 포함할지 판단합니다.
+
+```markdown
+---
+inclusion: auto
+name: db-migration
+description: DB 스키마를 바꾸거나 Flyway 마이그레이션을 작성할 때 참고하는 규칙
+---
+```
 
 ## 버전별 지원
 
@@ -96,6 +105,13 @@ inclusion: manual
 - IDE 1.4.86(2026-11-02)부터 Kiro가 **제대로 쓰지 못한 Steering 파일에 경고**를 표시합니다. 경고가 보이면 front matter 형식과 패턴을 확인하세요.
 - CLI V3에서는 워크스페이스를 신뢰하기 전까지 그 폴더의 Steering을 로드하지 않습니다.
 - IDE 1.4.178부터 대화가 압축(compaction)된 뒤에도 요청했던 Steering·Skill 파일을 다시 불러옵니다.
+
+### 너무 큰 Steering 경고
+
+`always` 파일이 너무 크면 경고가 표시됩니다(IDE 1.7.25+). 기준은 **파일 하나가 40,000자 초과** 또는 **항상 포함되는 파일의 합계가 100,000자 초과**입니다.
+
+- IDE 1.7.43부터 `kiroAgent.steering.sizeWarnings`를 끄면 경고가 사라집니다. 경고를 끄기보다 `fileMatch`나 `manual`로 나누는 편이 좋습니다.
+- CLI는 3.10.2부터 `/context show`에서 큰 파일을 표시하고, 3.10.3부터 경고도 보여 줍니다.
 
 ## 좋은 Steering 작성 요령
 

@@ -10,6 +10,8 @@ sources:
   - https://kiro.dev/docs/workflows/
   - https://kiro.dev/changelog/ide/1-5/
   - https://kiro.dev/changelog/cli/3-5/
+  - https://kiro.dev/changelog/web/
+  - https://kiro.dev/changelog/extensions/
 ---
 
 # IDE · CLI · Web 차이
@@ -27,6 +29,8 @@ sources:
 | Steering · MCP · Hooks | 지원 | 지원 (V3/V2 하네스 차이 있음, [비교](/cli/v2-vs-v3)) | TODO(확인 필요) |
 | Custom agent를 기본 에이전트로 선택 | 가능 | 가능 | 불가 |
 | Checkpoints(되돌리기) | 지원 | **V3에서는 미지원** (`/rewind`로 분기 + Git) | TODO(확인 필요) |
+| [Memory](/features/memory) 동기화 | 1.6.2+ | 3.8.0+ (로컬 V3) | 보기·삭제 |
+| [Kiro reviewer](/features/reviewer) (Preview) | 1.6.8+ | 3.8.1+ (`/review`) | — |
 | Workflows | 지원 | `/workflow` 명령 | 지원 |
 | 자동화·CI | — | Headless 모드 (`--no-interactive`) | 백그라운드 세션 |
 | 요금 | 공통 크레딧 | 공통 크레딧 | Pro 이상 유료 플랜 |
@@ -36,7 +40,7 @@ sources:
 :::
 
 ::: info Kiro for VS Code (2026-11-19)
-기존 VS Code(1.145 이상)에 설치하는 확장 **Kiro for VS Code** 1.5.0이 나왔습니다. 모든 Kiro 플랜에 포함되며 요금·청구는 바뀌지 않습니다. 이 가이드는 Kiro IDE를 기준으로 하며, 확장에서 지원하는 기능 범위는 [변경 로그](https://kiro.dev/changelog/)에서 확인하세요.
+기존 VS Code(1.145 이상)에 설치하는 확장 **Kiro for VS Code** 1.5.0이 나왔습니다. 모든 Kiro 플랜에 포함되며 요금·청구는 바뀌지 않습니다. 이 가이드는 Kiro IDE를 기준으로 하며, 확장에서 지원하는 기능 범위는 [확장 변경 로그](https://kiro.dev/changelog/extensions/)에서 확인하세요. 1.7.43(2026-12-15)부터 Remote-SSH, WSL, Dev Container 창에서도 쓸 수 있습니다.
 :::
 
 ## 어떤 걸 먼저 쓸까?
@@ -56,6 +60,7 @@ Kiro Web은 브라우저에서 대화로 작업을 지시하면, 관리형 클�
 - Pro, Pro+, Pro Max, Power 플랜에서 사용할 수 있습니다.
 - IDE 1.5.11부터 Sessions 화면의 **Open in IDE**로 클라우드 세션을 IDE 창에서 열 수 있습니다.
 - Enterprise 플랜에서는 클라우드 세션을 **회사 VPC에 연결**할 수 있습니다(Preview, IAM Identity Center 프로필, `us-east-1`). 관리자가 Kiro 콘솔에서 연결을 만들고 프로필 기본값으로 지정합니다. CLI 3.5.0부터 VPC에 연결된 세션은 입력창 아래 행과 `/session-id`에 연결 이름·VPC ID·리전이 표시됩니다.
+- 2026-11-16부터 대화 옆이나 아래에 **터미널**을 열어 세션 워크스페이스에서 빌드·테스트를 실행할 수 있습니다.
 - 2026-11-13부터 Kiro Web을 유럽(프랑크푸르트, `eu-central-1`) 리전에서도 쓸 수 있습니다.
 
 ::: warning TODO(확인 필요)

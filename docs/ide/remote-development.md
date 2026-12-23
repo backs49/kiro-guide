@@ -4,6 +4,9 @@ sources:
   - https://kiro.dev/docs/ide/remote-development/ssh/
   - https://kiro.dev/docs/ide/remote-development/dev-containers/
   - https://kiro.dev/docs/ide/remote-development/cloud-sessions/
+  - https://kiro.dev/changelog/ide/1-7-2/
+  - https://kiro.dev/changelog/ide/1-7-43/
+  - https://kiro.dev/changelog/ide/1-7-54/
 ---
 
 # 원격 개발 (SSH · Dev Containers · 클라우드 세션)
@@ -13,7 +16,7 @@ sources:
 | 방식 | 명령 | 실행 위치 |
 |------|------|-----------|
 | Remote SSH | 명령 팔레트 → **Kiro: Connect to Host…** | 내가 관리하는 Linux 서버 |
-| Dev Containers | 명령 팔레트 → **Dev Containers: Reopen in Container** | 로컬 또는 SSH 호스트의 Docker 컨테이너 |
+| Dev Containers | 알림의 **Reopen in Container**, **Remote Environments** 화면, 또는 명령 팔레트 → **Dev Containers: Reopen in Container** | 로컬 또는 SSH 호스트의 Docker 컨테이너 |
 | 클라우드 세션 | Sessions 화면에서 세션의 **Open in IDE** | Kiro가 관리하는 클라우드 샌드박스 → [IDE · CLI · Web 차이](/intro/ide-cli-web) |
 
 ## Remote SSH
@@ -38,6 +41,7 @@ sources:
 
 - 원격 창은 **로그인과 채팅 기록이 따로**입니다. 로컬 창의 채팅은 보이지 않습니다.
 - 원격 작업은 호스트와 원격 에이전트가 살아 있는 동안 유지됩니다. 호스트를 끄면 진행 중인 작업이 끊길 수 있습니다.
+- RHEL 8, Debian 10 호스트의 연결 문제는 IDE 1.7.54에서 고쳐졌습니다. 연결이 안 되면 IDE를 먼저 업데이트하세요.
 - `ProxyJump`는 8단계까지 지원합니다. `ProxyJump` 뒤의 `ProxyCommand`, `Match exec`, `ProxyUseFdpass`는 지원하지 않습니다.
 - 프록시가 필요한 회사 네트워크라면 `kiroRemote.httpProxy`, `kiroRemote.httpsProxy` 설정을 씁니다.
 
@@ -51,6 +55,9 @@ sources:
 - 컨테이너는 Linux x64/ARM64(glibc)이고 `tar`가 있어야 합니다.
 - **로컬**에서 열 때는 Docker 호환 엔진이 실행 중이어야 합니다. 사용할 CLI는 `kiroDevContainers.dockerPath`(기본 `docker`)로 바꿀 수 있습니다.
 - **SSH 호스트**에서 열 때는 호스트에 Docker가 있고 원격 PATH에 `docker`가 있으면 됩니다. 내 PC에는 Docker가 필요 없습니다.
+- IDE 1.7.2부터 Kiro 패널의 **Remote Environments → Dev Containers**에 설정 목록이 나오고, **Open in Current Window** / **Open in New Window**로 바로 엽니다.
+- IDE 1.7.43부터 폴더에 Dev Container 설정이 생기면(에이전트가 만든 경우 포함) **Reopen in Container** 알림이 뜹니다. Docker Desktop이 꺼져 있으면 Kiro가 켜고 이어서 진행할 수 있습니다.
+- 컨테이너를 다시 빌드하면 실행 중인 에이전트 작업이 멈추고 컨테이너 안의 **세션 기록도 사라집니다.** 먼저 커밋하세요.
 - 관련 명령: **Dev Containers: Rebuild Container**, **Show Container Log**, **Reopen Folder on the Remote Machine**.
 - `initializeCommand`는 컨테이너 밖(내 PC 또는 SSH 호스트)에서 실행되며 신뢰 확인 화면에 표시됩니다. 받은 저장소라면 내용을 읽고 신뢰하세요.
 - 포트는 기본적으로 `127.0.0.1`로 전달됩니다.

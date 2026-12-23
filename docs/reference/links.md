@@ -33,6 +33,9 @@ sources:
 | 전체 변경 로그 | <https://kiro.dev/changelog/> |
 | IDE 변경 로그 | <https://kiro.dev/changelog/ide/> |
 | CLI 변경 로그 | <https://kiro.dev/changelog/cli/> |
+| 모델 변경 로그 | <https://kiro.dev/changelog/models/> |
+| Kiro for VS Code 변경 로그 | <https://kiro.dev/changelog/extensions/> |
+| 일반·Enterprise 변경 로그 | <https://kiro.dev/changelog/general/> |
 | 공식 블로그 | <https://kiro.dev/blog/> |
 
 ## 다운로드·설치
@@ -51,6 +54,7 @@ sources:
 |------|-----|
 | Specs | <https://kiro.dev/docs/specs/> |
 | Steering | <https://kiro.dev/docs/steering/> |
+| Memory | <https://kiro.dev/docs/memory/> |
 | Hooks | <https://kiro.dev/docs/hooks/> |
 | MCP | <https://kiro.dev/docs/mcp/> |
 | Permissions | <https://kiro.dev/docs/permissions/> |
@@ -61,6 +65,8 @@ sources:
 | ACP | <https://kiro.dev/docs/cli/acp/> |
 | Checkpoints | <https://kiro.dev/docs/checkpoints/> |
 | Workflows | <https://kiro.dev/docs/workflows/> |
+| kmux | <https://kiro.dev/docs/cli/kmux/> |
+| CLI 테마 | <https://kiro.dev/docs/cli/terminal-ui/themes/> |
 
 ## 이전(마이그레이션)
 
@@ -77,4 +83,5 @@ sources:
 | 자료 | URL |
 |------|-----|
 | Kiro 이슈 트래커 | <https://github.com/kirodotdev/Kiro> |
+| Kiro reviewer GitHub Action | <https://github.com/kirodotdev/kiro-reviewer-action> |
 | 공식 Powers 예시 | <https://github.com/kirodotdev/powers> |

@@ -6,6 +6,7 @@ sources:
   - https://kiro.dev/blog/introducing-powers/
   - https://github.com/kirodotdev/powers
   - https://kiro.dev/changelog/ide/1-4-236/
+  - https://kiro.dev/changelog/cli/3-9/
 ---
 
 # Powers
@@ -48,13 +49,33 @@ Power는 두 가지 형식이 있습니다. 설치 경험은 같습니다.
 
 `POWER.md`는 **front matter + 에이전트 지시문**으로 이루어지며, front matter가 언제 Power가 활성화될지 정합니다. Steering 파일과 MCP 설정은 선택 사항이라 단순한 Power는 `POWER.md` 하나로 충분합니다.
 
-::: warning TODO(확인 필요)
-- `plugin.json` 형식의 필드 구조와 `POWER.md` front matter의 필수 키.
-- GitHub에서 가져올 때 저장소 루트에 필요한 파일(외부 자료는 `POWER.md` 필요라고 설명).
-- 메뉴 이름("Import power from GitHub" / "Install from GitHub")은 버전마다 다를 수 있습니다.
+`plugin.json`의 필수 필드는 `$schema`, `name`(kebab-case), `version`, `description`, `author`(최소한 `name`), `keywords`(활성화에 쓰는 단어)입니다. 폴더 구조는 다음과 같습니다.
 
-[Create powers 문서](https://kiro.dev/docs/powers/create)와 공식 예시 저장소 [kirodotdev/powers](https://github.com/kirodotdev/powers)를 참고하세요.
+```text
+<power 이름>/
+├── plugin.json          # 필수
+├── mcp.json
+├── hooks.json           # 1.1 형식, CLI 3.9.0+
+├── dev.kiro/
+│   ├── INSTRUCTIONS.md  # POWER.md 본문에 해당
+│   └── steering/
+└── skills/<스킬 이름>/SKILL.md
+```
+
+::: warning TODO(확인 필요)
+이전 형식인 `POWER.md` front matter의 필수 키는 확인하지 못했습니다. [Create powers 문서](https://kiro.dev/docs/powers/create)와 공식 예시 저장소 [kirodotdev/powers](https://github.com/kirodotdev/powers)를 참고하세요.
 :::
+
+### Power에 Hook 넣기 (CLI 3.9.0+)
+
+Agent Plugins **1.1** 형식의 Power는 `hooks.json`으로 Hook을 함께 배포할 수 있습니다(CLI V3).
+
+- 이벤트: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Stop`
+- 형식은 `.kiro/hooks/*.json`과 **다릅니다.** 최상위 `hooks` 객체 아래 이벤트 이름마다 `{ "command": ..., "args": [...] }` 목록을 둡니다.
+- `plugin.json`의 `$schema`는 `https://agent-plugins.org/schemas/1.1.0/plugin.schema.json`이어야 하고, `hooks.json`과 `mcp.json`도 같은 1.1.0 버전을 써야 합니다.
+- `hooks.json`이 잘못되면 Power 전체가 로드되지 않습니다.
+
+Hook은 내 PC에서 명령을 실행하므로, 설치하기 전에 `hooks.json`을 읽어 보세요.
 
 ## 팀에서 활용하는 방법
 
