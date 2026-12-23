@@ -6,6 +6,8 @@ sources:
   - https://kiro.dev/docs/cli/custom-agents/creating/
   - https://kiro.dev/docs/custom-agents/built-in/
   - https://kiro.dev/docs/cli/custom-agents/troubleshooting
+  - https://kiro.dev/docs/custom-agents/subagents/
+  - https://kiro.dev/changelog/cli/3-10-3/
 ---
 
 # Custom agents
@@ -59,7 +61,7 @@ kiro-cli agent create <AGENT_NAME>
 | `prompt` | 에이전트 지시문 |
 | `tools` | 쓸 수 있는 도구. `*`, `@builtin`, `@<MCP 서버>` 표기 지원 |
 | `allowedTools` | 승인 없이 쓸 수 있는 도구 (클래식 방식) |
-| `resources` | 항상 참고할 파일. `file://` 글롭 패턴 사용 가능 |
+| `resources` | 항상 참고할 파일. `file://` 글롭 패턴 사용 가능. [Skill](./skills.md)은 `skill://`로 추가 |
 | `mcpServers`, `includeMcpJson`, `toolAliases` | MCP 관련 → [MCP](./mcp.md) |
 | `model` | 사용할 모델 |
 | `permissions` | IDE 1.0+ / CLI V3 하네스의 capability 기반 권한 → [Permissions](./permissions.md) |
@@ -84,6 +86,14 @@ kiro-cli chat --agent reviewer
 
 - IDE에서는 채팅 패널의 **에이전트 선택기**에서 고릅니다 (에이전트가 응답 대기 중일 때만 전환 가능).
 - Kiro Web에서는 Custom agent를 기본 세션 에이전트로 선택할 수 없습니다.
+
+## 서브에이전트로 나눠 맡기기
+
+메인 에이전트는 Custom agent를 서브에이전트로 불러 독립된 컨텍스트에서 일을 맡길 수 있습니다.
+
+- CLI 3.10.3부터 V3 세션에서 **연달아 부른 서브에이전트는 동시에 실행**됩니다. "인증 모듈과 결제 모듈을 각각 조사해 줘"처럼 서로 독립된 일을 한 번에 요청하면 효과가 있습니다.
+- CLI 3.9.0부터 대부분의 서브에이전트가 백그라운드에서 실행됩니다. `Ctrl+G`로 지켜봅니다.
+- 서브에이전트가 끝났을 때 결과를 검사하려면 [`SubagentStop` Hook](./hooks.md#feedback-hooks)을 씁니다(3.6.0+).
 
 ## 문제 해결
 

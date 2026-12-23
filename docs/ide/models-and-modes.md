@@ -8,6 +8,9 @@ sources:
   - https://kiro.dev/docs/specs/plan/
   - https://kiro.dev/docs/permissions/
   - https://kiro.dev/changelog/ide/1-4-154/
+  - https://kiro.dev/changelog/models/
+  - https://kiro.dev/changelog/ide/1-7-54/
+  - https://kiro.dev/changelog/ide/1-7-76/
 ---
 
 # 모델 선택과 에이전트 동작
@@ -27,6 +30,14 @@ sources:
 제공 모델과 플랜별 사용 가능 여부는 수시로 바뀌므로 이 가이드에는 모델 이름을 고정해 적지 않습니다. [Models 문서](https://kiro.dev/docs/models/)를 확인하세요.
 :::
 
+::: info 2026-11 ~ 12월 모델 변경
+- **Amazon Ergo**(2026-12-01, Preview): Pro 이상과 Enterprise에 순차 제공. 크레딧 배율 1.2x
+- **Grok 4.7**: 2026-12-14에 실험(Experimental)에서 **Active**로 전환. Pro 이상
+- **Claude Fable 5.2, GPT 6 Luna, GPT 6.2 Astra**: 2026-12-14에 Active로 전환. **Enterprise 전용**이며 접근이 제한됨
+
+배율은 [요금과 크레딧](/pricing/#model-multiplier)에 정리했습니다.
+:::
+
 ## 권한 모드: Supervised · Accept file changes · Approve for me {#permission-modes}
 
 IDE 1.4.154(2026-11-10)부터 채팅 입력창의 Autopilot 토글이 **권한 모드 메뉴**로 바뀌었습니다(지원되는 환경에서). Approve for me를 쓸 수 없는 환경에서는 예전처럼 Autopilot 토글이 보이며, Supervised와 Accept file changes 사이를 전환합니다.
@@ -43,6 +54,8 @@ IDE 1.4.154(2026-11-10)부터 채팅 입력창의 Autopilot 토글이 **권한 �
 - 새 채팅의 시작 모드: **Settings → Agent → Agent Autonomy** (설정 키 `kiroAgent.agentAutonomy`, 값 이름은 여전히 Autopilot / Supervised)
 - Approve for me를 새 채팅의 기본값으로: What's new 화면의 **Use Approve for me by default**, 또는 명령 팔레트의 **Kiro: Approve For Me (User)...** / **Kiro: Approve For Me (Workspace)...** (IDE 1.4.178+. 1.4.154에서는 `Kiro: Enable Approve For Me (User)` 등)
 - 신뢰하지 않은 워크스페이스는 Supervised로 시작하고 Approve for me는 꺼져 있습니다. 조직이 관리하는 경우 스위치가 잠깁니다.
+
+IDE 1.7.76부터 Approve for me가 일상적인 동작을 되묻는 일이 줄었고, 연달아 막힐 때는 이유를 보여 주며 어떻게 할지 묻습니다.
 
 ::: danger Supervised는 보안 장치가 아닙니다
 공식 문서는 Supervised 모드를 **코드 리뷰 워크플로**로 설명하며, 보안 통제 수단이 아니라고 명시합니다. 명령 실행, 파일 접근 같은 위험은 [Permissions](/features/permissions)와 워크스페이스 신뢰 설정으로 관리하세요.
@@ -63,6 +76,10 @@ IDE에서 Plan 모드를 켜는 정확한 UI 위치는 [Plan mode 문서](https:
 - 채팅 응답에는 에이전트가 읽은 파일, 실행한 도구·명령, 수정한 파일이 표시됩니다.
 - 명령 실행이나 MCP 도구 호출은 권한 설정에 따라 승인 요청이 뜹니다. **무슨 명령인지 읽고** 승인하세요.
 - 신뢰하지 않은 워크스페이스에서는 MCP `autoApprove` 목록에 있는 도구도 매번 승인을 요청합니다.
+
+## Tab 자동완성은 은퇴했습니다
+
+IDE 1.7.54(2026-12-17)부터 입력 중에 나타나던 **Tab Autocomplete(인라인 코드 제안)가 제공되지 않습니다.** 기존 설정은 무시되므로 따로 할 일은 없습니다. Kiro for VS Code 1.7.54도 같습니다.
 
 ## 실무 추천 설정
 

@@ -70,6 +70,7 @@ export default defineConfig({
         items: [
           { text: '대화형 TUI와 기본 명령', link: '/cli/interactive' },
           { text: '세션 관리', link: '/cli/sessions' },
+          { text: '여러 세션 · 화면 설정 (kmux)', link: '/cli/kmux' },
           { text: 'Headless 모드 (스크립트·CI)', link: '/cli/headless' },
           { text: 'CLI V3와 V2 하네스', link: '/cli/v2-vs-v3' }
         ]
@@ -80,6 +81,7 @@ export default defineConfig({
         items: [
           { text: 'Specs', link: '/features/specs' },
           { text: 'Steering', link: '/features/steering' },
+          { text: 'Memory', link: '/features/memory' },
           { text: 'Hooks', link: '/features/hooks' },
           { text: 'MCP', link: '/features/mcp' },
           { text: 'Permissions', link: '/features/permissions' },
@@ -87,6 +89,7 @@ export default defineConfig({
           { text: 'Skills', link: '/features/skills' },
           { text: 'Powers', link: '/features/powers' },
           { text: 'Workflows', link: '/features/workflows' },
+          { text: 'Kiro reviewer (Preview)', link: '/features/reviewer' },
           { text: 'ACP (다른 에디터 연동)', link: '/features/acp' }
         ]
       },
