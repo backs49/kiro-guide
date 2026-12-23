@@ -63,7 +63,7 @@ IDE와 CLI는 같은 경로의 설정을 읽습니다.
 | `disabled` | `true`면 서버 전체 비활성화 |
 | `autoApprove` | 확인 없이 실행할 도구 이름 목록 |
 | `disabledTools` | 이 서버에서 쓰지 않을 도구 목록 (예: 삭제, 강제 push) |
-| `requestTimeout` | 도구 호출 한 번의 전체 제한 시간(밀리초). 지정하지 않으면 24시간, `0`은 제한 없음. 이와 별도로 응답이 없는 상태는 원격 5분, 로컬 30분까지 기다림 |
+| `requestTimeout` | 도구 호출 한 번의 전체 제한 시간(밀리초). IDE 1.7.43+ / CLI 3.12.0+. 지정하지 않으면 24시간, `0`은 제한 없음. 이와 별도로 응답이 없는 상태는 원격 5분, 로컬 30분까지 기다림 |
 | `timeout` | CLI의 **연결** 제한 시간(밀리초). 도구 호출 시간이 아님 |
 
 ## CLI로 서버 추가
@@ -99,6 +99,10 @@ kiro-cli mcp add --name <이름> --url <URL> \
 
 ::: warning client secret은 설정 파일에 쓰지 마세요
 IDE와 CLI V3는 `mcp.json`의 `clientSecret`을 **무시**합니다. CLI에 입력한 값은 `~/.kiro/secrets.json`에 저장되며, 나만 읽을 수 있지만 **암호화되지는 않습니다.**
+:::
+
+::: info 업데이트 후 다시 로그인하라고 나올 때
+IDE 1.7.2 / CLI 3.10.0부터 MCP 서버마다 로그인을 따로 보관합니다. 워크스페이스, 워크스페이스 에이전트, Power에 정의한 OAuth 서버는 업데이트 후 **한 번 더 로그인**해야 합니다.
 :::
 
 ### 조직 로그인 (Organization sign-in)

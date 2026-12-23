@@ -74,7 +74,7 @@ CLI 3.9.0부터 오래 걸리는 셸 명령과 대부분의 서브에이전트�
   kiro-cli settings chat.mouseCapture off
   ```
 
-- tmux 안에서 복사가 안 되면 `~/.tmux.conf`에 `set -g set-clipboard on`을 추가합니다.
+- CLI 3.8.1부터 tmux 3.2 이상에서는 별도 설정 없이 복사됩니다. 그래도 안 되면 `~/.tmux.conf`에 `set -g set-clipboard on`을 추가합니다.
 - CLI 3.13.0에서 SSH·tmux로 접속했을 때 화면을 다시 그리는 출력량이 줄었습니다.
 
 ## 테마 (`/theme`)
