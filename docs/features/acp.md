@@ -7,6 +7,8 @@ sources:
   - https://kiro.dev/docs/upgrade-guides/migrating-from-q-developer/
   - https://kiro.dev/docs/cli/agent-harness/
   - https://kiro.dev/changelog/cli/2-36/
+  - https://kiro.dev/changelog/cli/3-9/
+  - https://kiro.dev/changelog/cli/3-11/
 ---
 
 # ACP (다른 에디터에서 Kiro 쓰기)
@@ -49,7 +51,7 @@ Zed는 ACP를 기본 지원합니다. `~/.config/zed/settings.json`에 사용자
 
 ## 어떤 하네스로 실행되나
 
-CLI 3.0.0부터 `kiro-cli acp`는 하네스를 지정하지 않으면 **V3**로 시작합니다. 단, 실행 인자에 V2 전용 플래그가 있거나 Kiro가 V2가 필요한 클라이언트로 인식하면 V2로 시작합니다. CLI 2.36.0에서 ACP 엔진 설정이 추가되었습니다.
+CLI 3.0.0부터 `kiro-cli acp`는 하네스를 지정하지 않으면 **V3**로 시작합니다. 단, 실행 인자에 V2 전용 플래그(`--agent`, `--model`, `--effort`, `--trust-all-tools`, `--trust-tools`)가 있거나 Kiro가 V2가 필요한 클라이언트로 인식하면 V2로 시작합니다. CLI 2.36.0에서 ACP 엔진 설정이 추가되었습니다. CLI 3.9.0부터 ACP 클라이언트가 워크스페이스 신뢰 여부를 플래그로 넘길 수 있고, 3.11.0부터 샌드박스 설정이 ACP에도 적용됩니다.
 
 ::: warning TODO(확인 필요)
 CLI 2.36.0에서 추가된 ACP 엔진 설정의 이름과 값.
